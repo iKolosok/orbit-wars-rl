@@ -1,0 +1,46 @@
+# Conda environment for an Orbit Wars (Kaggle) reinforcement-learning project.
+# Targets Linux + NVIDIA GPU (cloud training).
+#
+# Create:   conda env create -f environment.yml
+# Activate: conda activate orbit-wars-rl
+#
+# NOTE ON GOOGLE COLAB: Colab is pip-native, not conda-native. Using this file
+# there requires condacolab + a runtime restart and is usually more trouble than
+# it's worth. On Colab, prefer the pip cell shown in the accompanying notes.
+#
+# Smoke test after activating:
+#   python -c "from kaggle_environments import make; e=make('orbit_wars'); print(e.agents)"
+
+name: orbit-wars-rl
+
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+
+dependencies:
+  # kaggle-environments 1.30.x requires Python >= 3.11
+  - python=3.11
+  - pip
+  - setuptools
+  - wheel
+
+  # NumPy MUST stay < 2: gymnasium 0.29.0 and stable-baselines3 2.1.0
+  # (both pinned by kaggle-environments) break on numpy >= 2.
+  - numpy>=1.23,<2
+  - scipy>=1.11.2
+
+  # GPU PyTorch (CUDA 12.1) for cloud training.
+  - pytorch>=2.2,<2.4
+  - pytorch-cuda=12.1
+
+  # Optional dev/inspection
+  - matplotlib
+  - tqdm
+
+  - pip:
+      # Provides the orbit_wars environment + gym/pettingzoo interface.
+      # Pins gymnasium==0.29.0, stable-baselines3==2.1.0, pettingzoo==1.24.0,
+      # shimmy, transformers, open_spiel, etc. Do NOT bump these yourself.
+      - kaggle-environments>=1.30.1
+      - kaggle
