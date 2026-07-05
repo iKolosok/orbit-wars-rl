@@ -1,1 +1,7 @@
-main1.ipynb
+notebooks/
+__pycache__/
+*.pyc
+replay.html
+checkpoints/
+*.pt
+wandb/
